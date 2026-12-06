@@ -110,11 +110,11 @@ header("location:dash.php?q=0");
 
 //quiz start
 if(@$_GET['q']== 'quiz' && @$_GET['step']== 2) {
-$eid=@$_GET['eid'];
-$sn=@$_GET['n'];
-$total=@$_GET['t'];
+$eid=mysqli_real_escape_string($con,@$_GET['eid']);
+$sn=intval(@$_GET['n']);
+$total=intval(@$_GET['t']);
 $ans=$_POST['ans'];
-$qid=@$_GET['qid'];
+$qid=mysqli_real_escape_string($con,@$_GET['qid']);
 $q=mysqli_query($con,"SELECT * FROM answer WHERE qid='$qid' " );
 while($row=mysqli_fetch_array($q) )
 {
@@ -202,9 +202,9 @@ header("location:account.php?q=result&eid=$eid");
 
 //restart quiz
 if(@$_GET['q']== 'quizre' && @$_GET['step']== 25 ) {
-$eid=@$_GET['eid'];
-$n=@$_GET['n'];
-$t=@$_GET['t'];
+$eid=mysqli_real_escape_string($con,@$_GET['eid']);
+$n=intval(@$_GET['n']);
+$t=intval(@$_GET['t']);
 $q=mysqli_query($con,"SELECT score FROM history WHERE eid='$eid' AND email='$email'" )or die('Error156');
 while($row=mysqli_fetch_array($q) )
 {
